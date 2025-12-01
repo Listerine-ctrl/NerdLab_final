@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Center</title>
+    <link rel="stylesheet" href="account.css">
+        <script type="text/javascript" src="account.js" defer></script>
+
+</head>
+<body>
+    <!-- Overlay Background -->
+    <div class="overlay">
+        <!-- Account Center Container -->
+        <div class="account-container">
+            
+            <!-- Left Panel - Started Reading -->
+            <div class="left-panel">
+                <h2 class="section-title">Started Reading 📖</h2>
+                
+                <div class="books-grid">
+                    <div class="book-item">
+                        <div class="book-cover"></div>
+                        <p class="book-title">title</p>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-cover"></div>
+                        <p class="book-title">title</p>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-cover"></div>
+                        <p class="book-title">title</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Profile Info -->
+            <div class="right-panel">
+    <!-- Profile Picture -->
+    <div class="profile-picture" id="profilePicture"></div>
+
+    <!-- Avatar Selection Popup -->
+
+<div class="avatar-popup" id="avatarPopup">
+  <p>Select your avatar:</p>
+  <div class="avatars">
+    <div class="avatar" data-avatar="pfp1.jpg" style="background-image:url('pictures/pfp1.jpg');"></div>
+    <div class="avatar" data-avatar="pfp2.jpg" style="background-image:url('pictures/pfp2.jpg');"></div>
+    <div class="avatar" data-avatar="pfp3.jpg" style="background-image:url('pictures/pfp3.jpg');"></div>
+    <div class="avatar" data-avatar="pfp4.jpg" style="background-image:url('pictures/pfp4.jpg');"></div>
+    <div class="avatar" data-avatar="pfp5.jpg" style="background-image:url('pictures/pfp5.jpg');"></div>
+  </div>
+</div>
+
+<p class="profile-name" id="profileName">User</p>
+
+
+    <div class="grade-box">
+        <p class="grade-label">Grade</p>
+        <p class="grade-letter">F</p>
+    </div>
+
+    <button class="logout-button" id="logoutBtn">↪ logout</button>
+    <a href="mainpage.html"><button class="logout-button">return</button></a>
+     </div>
+     </div>
+    </div>
+
+    <!-- Custom Logout Popup -->
+<div id="logoutPopup" class="popup-overlay">
+  <div class="popup-box">
+    <h2>Are you sure you want to logout?</h2>
+    <div class="popup-buttons">
+      <button id="confirmLogout" class="popup-btn confirm">Yes</button>
+      <button id="cancelLogout" class="popup-btn cancel">No</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

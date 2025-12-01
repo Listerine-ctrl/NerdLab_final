@@ -1,0 +1,257 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Overlay that takes over screen with semi-transparent background */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgb(34, 0, 56) 0%, rgb(27, 25, 148) 50%, rgba(0, 0, 0, 1) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Main account center container */
+.account-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 90%;
+    max-height: 90vh;
+}
+
+/* Left Panel - Started Reading */
+.left-panel {
+    background-color: rgb(0, 0, 0);
+    border-radius: 30px;
+    border-color: white;
+    border-style: inset;
+    padding: 40px;
+    flex: 2;
+    animation: slideTop 0.8s ease-out;
+}
+
+.section-title {
+    color: #6b9eff;
+    font-size: 48px;
+    font-weight: bold;
+    margin: 0 0 30px 0;
+}
+
+.books-grid {
+    display: flex;
+    gap: 30px;
+}
+
+.book-item {
+    flex: 1;
+    text-align: center;
+}
+
+.book-cover {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(to bottom, #b3d9ff 0%, #b3d9ff 60%, #7cb342 60%, #7cb342 100%);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+
+.book-title {
+    color: white;
+    font-size: 32px;
+    margin: 0;
+}
+
+/* Right Panel - Profile */
+.right-panel {
+    background-color: black;
+    border-radius: 30px;
+    border-color: white;
+    border-style: inset;
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideDown 0.8s ease-out;
+}
+
+.profile-picture {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #b3d9ff 0%, #b3d9ff 60%, #7cb342 60%, #7cb342 100%);
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.profile-name {
+    color: white;
+    font-size: 36px;
+    margin: 0 0 30px 0;
+}
+
+.grade-box {
+    background-color: #6b9eff;
+    border-radius: 20px;
+    padding: 30px 50px;
+    text-align: center;
+    margin-bottom: 30px;
+    width: 80%;
+}
+
+.grade-label {
+    color: white;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.grade-letter {
+    color: white;
+    font-size: 80px;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1;
+}
+
+.logout-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.3s;
+}
+
+.logout-button:hover {
+    color: #6b9eff;
+}
+
+/* Avatar selection popup */
+.avatar-popup {
+    position: absolute;
+    top: 220px; /* adjust based on profile picture */
+    background-color: black;
+    border: 3px solid #333;
+    border-radius: 20px;
+    padding: 20px;
+    display: none; /* hidden initially */
+    z-index: 1001;
+}
+
+.avatars {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #6b9eff;
+    cursor: pointer;
+    border: 2px solid white;
+    background-size: cover;
+    background-position: center;
+}
+.avatar:hover {
+    transform: scale(1.1);
+    transition: 0.2s;
+    border-color: #6b9eff;
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup Box */
+.popup-box {
+  background: #111;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.popup-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.popup-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.popup-btn.confirm {
+  background: #28a745;
+  color: white;
+}
+
+.popup-btn.confirm:hover {
+  background: #218838;
+}
+
+.popup-btn.cancel {
+  background: #dc3545;
+  color: white;
+}
+
+.popup-btn.cancel:hover {
+  background: #c82333;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideTop {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
